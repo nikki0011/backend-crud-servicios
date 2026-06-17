@@ -1,7 +1,14 @@
-export const prueba = (req, res)=>{
-    res.json('hasta luego')
-}
+export const prueba = (req, res) => {
+  res.json("hasta luego");
+};
 
-export const crearServicio = (req, res)=>{
-    res.json('hasta luego de nuevo')
-}
+export const crearServicio = (req, res) => {
+  try {
+    // console.log(req);
+    console.log(req.body);
+    res.json("hasta luego");
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: "Ocurrio un error al crear el servicio" });
+  }
+};
