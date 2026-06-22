@@ -7,23 +7,43 @@ export const prueba = (req, res) => {
 export const crearServicio = async (req, res) => {
   try {
     // console.log(req.body);
-    const servicioNuevo = new Servicio(req.body)
+    const servicioNuevo = new Servicio(req.body);
     // aqui quiero guardar en la BD
-    await servicioNuevo.save()
-    res.status(201).json({mensaje: 'El servicio fue creado'});
-    
+    await servicioNuevo.save();
+    res.status(201).json({ mensaje: "El servicio fue creado" });
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: "Ocurrio un error al crear el servicio" });
   }
 };
 
-export const listarServicios = async(req, res) => {
+export const listarServicios = async (req, res) => {
   try {
-  const servicios =  await Servicio.find()
-  res.status(200).json(servicios)    
+    const servicios = await Servicio.find();
+    res.status(200).json(servicios);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ mensaje: "Ocurrio un error al listar los servicio" });
+    res
+      .status(500)
+      .json({ mensaje: "Ocurrio un error al listar los servicio" });
+  }
+};
+
+export const obtnerServiciosPorID = async (req, res) => {
+  try {
+    console.log(req.params.id);
+    const serviciosBuscado = await Servicio.findById(req.params.id);
+    console.log(serviciosBuscado)
+    if (!serviciosBuscado) {
+      return res
+        .status(404)
+        .json({ mensaje: "No se encontro un servicio con ese ID" });
+    }
+    res.status(200).json(serviciosBuscado);
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ mensaje: "Ocurrio un error al buscar un servicio por ID" });
   }
 };

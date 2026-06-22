@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { crearServicio, listarServicios, prueba } from "../controllers/servicios.controllers.js"
+import { crearServicio, listarServicios, obtnerServiciosPorID, prueba } from "../controllers/servicios.controllers.js"
 
 const router = Router()
 // http://localhost:3000/api/servicios/
@@ -10,5 +10,7 @@ const router = Router()
 
 router.route('/test').get(prueba)
 router.route('/').post(crearServicio).get(listarServicios)
+router.route('/:id').get(obtnerServiciosPorID)
+
 
 export default router;
