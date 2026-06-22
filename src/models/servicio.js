@@ -4,7 +4,7 @@ const ServicioSchema = new Schema(
   {
     nombreServicio: {
       type: String,
-      require: true,
+      required: true,
       unique: true,
       minLength: 5,
       maxLength: 100,
@@ -12,12 +12,12 @@ const ServicioSchema = new Schema(
     },
     precio: {
       type: Number,
-      require: true,
+      required: true,
       min: 50,
     },
     imagen: {
       type: String,
-      require: true,
+      required: true,
       validate: {
         validator: (valor) => {
           /^https:\/\/.+\.(jpg|jpeg|png|webp|avif|svg)$/.test(valor);
@@ -26,15 +26,15 @@ const ServicioSchema = new Schema(
     },
     categoria: {
       type: String,
-      requiere: true,
-      enum: ["Desarrollo Web", "Backend & API", "Consultoria"],
+      required: true,
+      enum: ['Desarrollo Web', 'Backend & API','Consultoria']
     },
     descripcion: {
       type: String,
-      require: true,
+      required: true,
       minLength: 10,
-      maxLength: 500,
-    },
+      maxLength: 500
+    }
   },
   {
     timestamps: true,
@@ -43,4 +43,4 @@ const ServicioSchema = new Schema(
 
 const Servicio =  mongoose.model('servicio',ServicioSchema)
 
-export default Servivio
+export default Servicio
