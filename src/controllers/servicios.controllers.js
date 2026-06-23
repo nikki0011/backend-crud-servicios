@@ -29,7 +29,7 @@ export const listarServicios = async (req, res) => {
   }
 };
 
-export const obtnerServiciosPorID = async (req, res) => {
+export const obtenerServiciosPorID = async (req, res) => {
   try {
     console.log(req.params.id);
     const serviciosBuscado = await Servicio.findById(req.params.id);
@@ -45,5 +45,24 @@ export const obtnerServiciosPorID = async (req, res) => {
     res
       .status(500)
       .json({ mensaje: "Ocurrio un error al buscar un servicio por ID" });
+  }
+};
+
+
+export const borrarServicioPorID = async (req, res) => {
+  try {
+    const servicioBorrado = await Servicio.findByIdAndUpdate(req.params.id);
+   
+    if (!servicioBorrado) {
+      return res
+        .status(404)
+        .json({ mensaje: "No se encontro un servicio con ese ID" });
+    }
+    res.status(200).json({mensaje: 'El servicio fue borrado correctamente'});
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ mensaje: "Ocurrio un error al intentar borrar un servicio por ID" });
   }
 };
