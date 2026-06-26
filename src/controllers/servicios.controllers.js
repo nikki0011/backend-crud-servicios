@@ -51,7 +51,7 @@ export const obtenerServiciosPorID = async (req, res) => {
 
 export const borrarServicioPorID = async (req, res) => {
   try {
-    const servicioBorrado = await Servicio.findOneAndDelete(req.params.id);
+    const servicioBorrado = await Servicio.findByIdAndDelete(req.params.id);
    
     if (!servicioBorrado) {
       return res
