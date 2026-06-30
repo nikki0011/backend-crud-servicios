@@ -40,6 +40,6 @@ const UsuarioSchema = new Schema(
   },
 );
 
-const Servicio =  mongoose.model('usuario',ServicioSchema)
+const Usuario =  mongoose.model('usuario',UsuarioSchema)
 
 export default Usuario
