@@ -26,58 +26,78 @@ export const listarUsuarios = async (req, res) => {
   }
 };
 
-export const obtenerUsuariosPorID = async (req, res) => {
+export const registrarUsuario = async (req,res) =>{
   try {
-    console.log(req.params.id);
-    const usuariosBuscados = await Usuario.findById(req.params.id);
-    console.log(usuariosBuscados)
-    if (!usuariosBuscados) {
-      return res
-        .status(404)
-        .json({ mensaje: "No se encontro un usuario con ese ID" });
-    }
-    res.status(200).json(usuariosBuscados);
+    //1- recibir el req
+
+    //2- generar codigo de verficacion
+
+    //3- crear el usuario y enviar por mail el codigo
+
+    //4- Guardar el dato en el usuario
+
+
   } catch (error) {
-    console.error(error);
+    console.error(error)
     res
-      .status(500)
-      .json({ mensaje: "Ocurrio un error al buscar un usuario por ID" });
+  .status(500).json({mensaje: "Ocurre un error al registrar usuarios"})
   }
-};
+}
 
 
-export const borrarUsuarioPorID = async (req, res) => {
-  try {
-    const usuarioBorrado = await Usuario.findByIdAndDelete(req.params.id);
+
+// export const obtenerUsuariosPorID = async (req, res) => {
+//   try {
+//     console.log(req.params.id);
+//     const usuariosBuscados = await Usuario.findById(req.params.id);
+//     console.log(usuariosBuscados)
+//     if (!usuariosBuscados) {
+//       return res
+//         .status(404)
+//         .json({ mensaje: "No se encontro un usuario con ese ID" });
+//     }
+//     res.status(200).json(usuariosBuscados);
+//   } catch (error) {
+//     console.error(error);
+//     res
+//       .status(500)
+//       .json({ mensaje: "Ocurrio un error al buscar un usuario por ID" });
+//   }
+// };
+
+
+// export const borrarUsuarioPorID = async (req, res) => {
+//   try {
+//     const usuarioBorrado = await Usuario.findByIdAndDelete(req.params.id);
    
-    if (!usuarioBorrado) {
-      return res
-        .status(404)
-        .json({ mensaje: "No se encontro un usuario con ese ID" });
-    }
-    res.status(200).json({mensaje: 'El usuario fue borrado correctamente'});
-  } catch (error) {
-    console.error(error);
-    res
-      .status(500)
-      .json({ mensaje: "Ocurrio un error al intentar borrar un usuario por ID" });
-  }
-};
+//     if (!usuarioBorrado) {
+//       return res
+//         .status(404)
+//         .json({ mensaje: "No se encontro un usuario con ese ID" });
+//     }
+//     res.status(200).json({mensaje: 'El usuario fue borrado correctamente'});
+//   } catch (error) {
+//     console.error(error);
+//     res
+//       .status(500)
+//       .json({ mensaje: "Ocurrio un error al intentar borrar un usuario por ID" });
+//   }
+// };
 
-export const editarUsuarioPorID = async (req, res) => {
-  try {
-    //deberia validar que el id exista y sea un id de mongodb
-    const usuarioActualizado = await Usuario.findByIdAndUpdate(req.params.id, req.body, {new:true})
-    if (!usuarioActualizado) {
-      return res
-        .status(404)
-        .json({ mensaje: "No se encontro un usuario con el id enviado" });
-    }
-    res.status(200).json({mensaje: 'El usuario fue editado correctamente', usuario: usuarioActualizado});
-  } catch (error) {
-    console.error(error);
-    res
-      .status(500)
-      .json({ mensaje: "Ocurrio un error al intentar editar un usuario por id" });
-  }
-};
+// export const editarUsuarioPorID = async (req, res) => {
+//   try {
+//     //deberia validar que el id exista y sea un id de mongodb
+//     const usuarioActualizado = await Usuario.findByIdAndUpdate(req.params.id, req.body, {new:true})
+//     if (!usuarioActualizado) {
+//       return res
+//         .status(404)
+//         .json({ mensaje: "No se encontro un usuario con el id enviado" });
+//     }
+//     res.status(200).json({mensaje: 'El usuario fue editado correctamente', usuario: usuarioActualizado});
+//   } catch (error) {
+//     console.error(error);
+//     res
+//       .status(500)
+//       .json({ mensaje: "Ocurrio un error al intentar editar un usuario por id" });
+//   }
+// };
