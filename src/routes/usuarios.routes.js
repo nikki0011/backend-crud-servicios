@@ -1,7 +1,8 @@
 import { Router } from "express";
-import { borrarUsuarioPorID, crearUsuario, editarUsuarioPorID, listarUsuarios, obtenerUsuariosPorID, registrarUsuario } from "../controllers/usuarios.controllers.js";
+// import { borrarUsuarioPorID, crearUsuario, editarUsuarioPorID, listarUsuarios, obtenerUsuariosPorID, registrarUsuario } from "../controllers/usuarios.controllers.js";
 import { validacionIDUsuario, validacionUsuario, validacionUsuarioPatch } from "../middlewares/validacionUsuario.js";
 import { validacionIDServicio } from "../middlewares/validacionServicio.js";
+import { crearUsuario, listarUsuarios, registrarUsuario } from "../controllers/usuarios.controllers.js";
 
 const router = Router()
 // http://localhost:3000/api/usuarios/
