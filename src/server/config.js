@@ -9,7 +9,7 @@ export default class Server {
   // el objetivo del construcotr es definir las propiedad el futuro objeto
   constructor() {
     this.app = express();
-    this.PORT = process.env.PORT || 3000;
+    this.PORT = process.env.PORT || 3002;
     this.middlewares()
   }
   // aqui agregar el resto de los metodos del futuro objeto

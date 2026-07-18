@@ -1,7 +1,7 @@
-import nodemailer from 'nodemailer'
+import nodemailer from "nodemailer";
 
-// create a transporter using SMTP
-const transporter = nodemailer.createTransport({
+// Create a transporter using SMTP
+export const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: process.env.SMTP_PORT,
   secure: false, // use STARTTLS (upgrade connection to TLS after connecting)
@@ -11,4 +11,9 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-transporter.verify().then(()=> console.info('📬 Servidor de correos listo para usar') ).catch((error)=> console.error('Error al configurar el transportador de mails', error))
+transporter
+  .verify()
+  .then(() => console.info("📬 Servidor de correos listo para usar"))
+  .catch((error) =>
+    console.error("Error al configurar el transportador de mails", error),
+  );
