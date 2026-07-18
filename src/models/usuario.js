@@ -40,7 +40,7 @@ const UsuarioSchema = new Schema(
     },
     verificado: {
       type: Boolean,
-      defacul: false
+      default: false
     },
     codigoVerificacion:{
       type: String,
