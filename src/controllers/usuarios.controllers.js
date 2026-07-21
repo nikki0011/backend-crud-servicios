@@ -1,3 +1,4 @@
+import jwt from "jsonwebtoken";
 import Usuario from "../models/usuario.js";
 import { transporter } from "../utils/mailer.js";
 import bcrypt from "bcryptjs";
@@ -215,8 +216,7 @@ export const login = async (req, res) => {
         .status(401)
         .json({ mensaje: "Credenciales invalidas - email" });
     }
-    //verificar el password
-    console.log(await bcrypt.compare(password, usuarioBuscado.password));
+    //verificar el password;
     if (!(await bcrypt.compare(password, usuarioBuscado.password))) {
       return res
         .status(401)
@@ -229,6 +229,23 @@ export const login = async (req, res) => {
     }
 
     // generar el token
+    const token = jwt.sign(
+      { id: usuarioBuscado._id, rol: usuarioBuscado.rol },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "2h",
+      },
+    );
+
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      maxAge: 3600000,
+    });
+    res
+      .status(200)
+      .json({ mensaje: "login exitoso", nombre: usuarioBuscado.nombreUsuario });
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: "Ocurrio un error al crear el usuario" });
