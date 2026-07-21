@@ -1,6 +1,6 @@
 import Usuario from "../models/usuario.js";
 import { transporter } from "../utils/mailer.js";
-
+import bcrypt from "bcryptjs";
 export const crearUsuario = async (req, res) => {
   try {
     console.log(req.body);
@@ -107,12 +107,10 @@ export const confirmarCodigoVerificacion = async (req, res) => {
 
     //chequear que el tiempo de expiracion del codigo siga vigente
     if (new Date() > usuarioBuscado.fechaExpiracionCodigo) {
-      return res
-        .status(400)
-        .json({
-          mensaje:
-            "El código esta expirado. Por favor, solicita un nuevo código.",
-        });
+      return res.status(400).json({
+        mensaje:
+          "El código esta expirado. Por favor, solicita un nuevo código.",
+      });
     }
 
     if (usuarioBuscado.codigoVerificacion !== codigo) {
@@ -126,19 +124,15 @@ export const confirmarCodigoVerificacion = async (req, res) => {
       $unset: { codigoVerificacion: 1, fechaExpiracionCodigo: 1 },
     });
 
-    res
-      .status(200)
-      .json({
-        mensaje: "Cuenta verificada con exito. Ya puedes iniciar sesión.",
-      });
+    res.status(200).json({
+      mensaje: "Cuenta verificada con exito. Ya puedes iniciar sesión.",
+    });
   } catch (error) {
     console.error(error);
-    res
-      .status(500)
-      .json({
-        mensaje:
-          "Ocurrio un error al validar el codigo de verificacion del usuario",
-      });
+    res.status(500).json({
+      mensaje:
+        "Ocurrio un error al validar el codigo de verificacion del usuario",
+    });
   }
 };
 
@@ -148,11 +142,9 @@ export const solicitarNuevoCodigo = async (req, res) => {
     //verificar que existe un usuario con el mail enviado
     const usuarioBuscado = await Usuario.findOne({ email });
     if (!usuarioBuscado) {
-      return res
-        .status(404)
-        .json({
-          mensaje: "No se encontró ningun usuario con el email enviado",
-        });
+      return res.status(404).json({
+        mensaje: "No se encontró ningun usuario con el email enviado",
+      });
     }
 
     //verficamos que el usuario aún no fue validado
@@ -207,11 +199,39 @@ export const solicitarNuevoCodigo = async (req, res) => {
       .json({ mensaje: "El nuevo código de verificación fue enviado." });
   } catch (error) {
     console.error(error);
-    res
-      .status(500)
-      .json({
-        mensaje: "Ocurrio un error al crear un nuevo codigo de verificación",
-      });
+    res.status(500).json({
+      mensaje: "Ocurrio un error al crear un nuevo codigo de verificación",
+    });
+  }
+};
+
+export const login = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    // verificar si el mail es valido
+    const usuarioBuscado = await Usuario.findOne({ email: email });
+    if (!usuarioBuscado) {
+      return res
+        .status(401)
+        .json({ mensaje: "Credenciales invalidas - email" });
+    }
+    //verificar el password
+    console.log(await bcrypt.compare(password, usuarioBuscado.password));
+    if (!(await bcrypt.compare(password, usuarioBuscado.password))) {
+      return res
+        .status(401)
+        .json({ mensaje: "Credenciales invalidad- password" });
+    }
+
+    //checkear que el usuario este verificado
+    if (!usuarioBuscado.verificado) {
+      return res.status(403).json({ mensaje: "Tu cuenta no fue vericada aun" });
+    }
+
+    // generar el token
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: "Ocurrio un error al crear el usuario" });
   }
 };
 
