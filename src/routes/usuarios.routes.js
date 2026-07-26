@@ -8,11 +8,11 @@ import {
   registrarUsuario,
   solicitarNuevoCodigo,
 } from "../controllers/usuarios.controllers.js";
-import { autenticador } from "../middlewares/authMiddlewares.js";
+import { autenticador, esAdmin } from "../middlewares/authMiddlewares.js";
 
 const router = Router();
 
-router.route("/").post(crearUsuario).get(listarUsuarios);
+router.route("/").post(crearUsuario).get([autenticador, esAdmin],listarUsuarios);
 router.route("/registro").post(registrarUsuario);
 router.route("/verificar-cuenta").post(confirmarCodigoVerificacion);
 router.route("/reenviar-codigo").post(solicitarNuevoCodigo);
