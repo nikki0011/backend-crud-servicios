@@ -252,6 +252,10 @@ export const login = async (req, res) => {
   }
 };
 
+export const obtenerPerfil = async (req, res) => {
+  res.status(200).json({ mensaje: "Bienvenido a tu perfil" });
+}
+
 // export const obtenerUsuariosPorID = async (req, res) => {
 //   try {
 //     console.log(req.params.id);
