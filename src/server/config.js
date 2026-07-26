@@ -20,7 +20,7 @@ export default class Server {
     this.app.use(express.json()); // permite interpretar los datos que lleguen los datos que lleguen en la solicitud format json
     // agregar el otro middleware morgan
     this.app.use(morgan("dev"));
-    this.app.use(cookieParser)
+    this.app.use(cookieParser())
     const __dirname = dirname(fileURLToPath(import.meta.url));
 
     // cargar el siguiente archivo en forma estatica
