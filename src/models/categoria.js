@@ -22,6 +22,6 @@ const categoriaSchema = new Schema(
   },
 );
 
-const Categoria = mongoose.model("categoria", categoriaSchemaSchema);
+const Categoria = mongoose.model("categoria", categoriaSchema);
 
 export default Categoria;

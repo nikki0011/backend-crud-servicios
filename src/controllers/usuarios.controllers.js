@@ -2,6 +2,7 @@ import jwt from "jsonwebtoken";
 import Usuario from "../models/usuario.js";
 import { transporter } from "../utils/mailer.js";
 import bcrypt from "bcryptjs";
+
 export const crearUsuario = async (req, res) => {
   try {
     console.log(req.body);
@@ -252,40 +253,44 @@ export const login = async (req, res) => {
   }
 };
 
-export const logout = async (req, res) =>{
+export const logout = async (req, res) => {
   try {
     res.clearCookie("token", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "strict",
       maxAge: 3600000,
-  })
-  res.status(200).json({mensaje:'Sesión cerrada exitosamente'})
+    });
+    res.status(200).json({ mensaje: "Sesión cerrada exitosamente" });
   } catch (error) {
-    console.error(error)
-    res.status(500).json({mensaje: 'Ocurrio un error al intentar cerrar sesion'})
+    console.error(error);
+    res
+      .status(500)
+      .json({ mensaje: "Ocurrio un error al intentar cerrar sesion" });
   }
-}
+};
 
 export const obtenerPerfil = async (req, res) => {
   try {
-   const usuarioBuscado = await Usuario.findById(req.user.id);
-   if(!usuarioBuscado){
-    return res.status(404).jsos({mensaje: ' No se encntro un usuario con ese ID'})
-   }
-   {
-    const perfilUsuario = {
-      nombreUsuario: usuarioBuscado.nombreUsuario,
-      email: usuarioBuscado.email,
-      rol: usuarioBuscado.rol
+    const usuarioBuscado = await Usuario.findById(req.user.id).select('-password -verificado -createdAt -updatedAt -_id -__v')
+    if (!usuarioBuscado) {
+      return res
+        .status(404)
+        .json({ mensaje: " No se encntro un usuario con ese ID" });
     }
-   }
-   res.status(200).json(perfilUsuario)
+    // const perfilUsuario = {
+    //   nombreUsuario: usuarioBuscado.nombreUsuario,
+    //   email: usuarioBuscado.email,
+    //   rol: usuarioBuscado.rol,
+    // };
+    res.status(200).json(usuarioBuscado);
   } catch (error) {
-     console.error(error)
-    res.status(500).json({mensaje: 'Ocurrio un error al obtener el perfil de ususario'})
+    console.error(error);
+    res
+      .status(500)
+      .json({ mensaje: "Ocurrio un error al obtener el perfil de ususario" });
   }
-}
+};
 
 // export const obtenerUsuariosPorID = async (req, res) => {
 //   try {
