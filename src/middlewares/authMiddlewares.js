@@ -13,7 +13,6 @@ export const autenticador = (req, res, next) => {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     //GUARDAR LOS DATOS EN EL REQUEST
-    console.log(decoded);
     req.user = decoded;
     next();
   } catch (error) {
