@@ -28,7 +28,7 @@ export const listarServicios = async (req, res) => {
 export const obtenerServiciosPorID = async (req, res) => {
   try {
     console.log(req.params.id);
-    const serviciosBuscado = await Servicio.findById(req.params.id);
+    const serviciosBuscado = await Servicio.findById(req.params.id).populate('categoria', 'nombre descripcion');
     console.log(serviciosBuscado)
     if (!serviciosBuscado) {
       return res
