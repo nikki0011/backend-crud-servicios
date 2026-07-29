@@ -15,7 +15,17 @@ export const crearServicio = async (req, res) => {
 
 export const listarServicios = async (req, res) => {
   try {
-    const servicios = await Servicio.find().populate('categoria','nombre descripcion');
+    const { termino } = req.query;
+    const query = {};
+
+    if(termino){
+      query.nombreServicio = { $regex: termino, $options: "i"}
+    }
+
+    const servicios = await Servicio.find(query).populate(
+      "categoria",
+      "nombre descripcion",
+    );
     res.status(200).json(servicios);
   } catch (error) {
     console.error(error);
@@ -28,8 +38,11 @@ export const listarServicios = async (req, res) => {
 export const obtenerServiciosPorID = async (req, res) => {
   try {
     console.log(req.params.id);
-    const serviciosBuscado = await Servicio.findById(req.params.id).populate('categoria', 'nombre descripcion');
-    console.log(serviciosBuscado)
+    const serviciosBuscado = await Servicio.findById(req.params.id).populate(
+      "categoria",
+      "nombre descripcion",
+    );
+    console.log(serviciosBuscado);
     if (!serviciosBuscado) {
       return res
         .status(404)
@@ -44,39 +57,51 @@ export const obtenerServiciosPorID = async (req, res) => {
   }
 };
 
-
 export const borrarServicioPorID = async (req, res) => {
   try {
     const servicioBorrado = await Servicio.findByIdAndDelete(req.params.id);
-   
+
     if (!servicioBorrado) {
       return res
         .status(404)
         .json({ mensaje: "No se encontro un servicio con ese ID" });
     }
-    res.status(200).json({mensaje: 'El servicio fue borrado correctamente'});
+    res.status(200).json({ mensaje: "El servicio fue borrado correctamente" });
   } catch (error) {
     console.error(error);
     res
       .status(500)
-      .json({ mensaje: "Ocurrio un error al intentar borrar un servicio por ID" });
+      .json({
+        mensaje: "Ocurrio un error al intentar borrar un servicio por ID",
+      });
   }
 };
 
 export const editarServicioPorID = async (req, res) => {
   try {
     //deberia validar que el id exista y sea un id de mongodb
-    const servicioActualizado = await Servicio.findByIdAndUpdate(req.params.id, req.body, {new:true})
+    const servicioActualizado = await Servicio.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true },
+    );
     if (!servicioActualizado) {
       return res
         .status(404)
         .json({ mensaje: "No se encontro un servicio con el id enviado" });
     }
-    res.status(200).json({mensaje: 'El servicio fue editado correctamente', servicio: servicioActualizado});
+    res
+      .status(200)
+      .json({
+        mensaje: "El servicio fue editado correctamente",
+        servicio: servicioActualizado,
+      });
   } catch (error) {
     console.error(error);
     res
       .status(500)
-      .json({ mensaje: "Ocurrio un error al intentar editar un servicio por id" });
+      .json({
+        mensaje: "Ocurrio un error al intentar editar un servicio por id",
+      });
   }
 };
