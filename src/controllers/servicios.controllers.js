@@ -15,18 +15,31 @@ export const crearServicio = async (req, res) => {
 
 export const listarServicios = async (req, res) => {
   try {
-    const { termino } = req.query;
+    const { termino, pagina, cantServicios } = req.query;
+    const paginaNumero = parseInt(pagina);
+    const limite = parseInt(cantServicios);
+    const salto = (paginaNumero - 1) * limite;
+
     const query = {};
 
-    if(termino){
-      query.nombreServicio = { $regex: termino, $options: "i"}
+    if (termino) {
+      query.nombreServicio = { $regex: termino, $options: "i" };
     }
 
-    const servicios = await Servicio.find(query).populate(
-      "categoria",
-      "nombre descripcion",
-    );
-    res.status(200).json(servicios);
+    //tratemos de no usar varias consultas sueltas
+    // const servicios = await Servicio.find(query).populate(
+    //   "categoria",
+    //   "nombre descripcion",
+    // );
+    // const cantidadTotal = await Servicio.countDocuments(query)
+    const [servicios, cantidadTotal] = await Promise.all([
+      Servicio.find(query)
+        .populate("categoria", "nombre descripcion")
+        .skip(salto)
+        .limit(limite),
+      Servicio.countDocuments(query),
+    ]);
+    res.status(200).json({ servicios, cantidadTotal,paginaActual: paginaNumero, totalPaginas: Math.ceil(cantidadTotal / limite) });
   } catch (error) {
     console.error(error);
     res
@@ -69,11 +82,9 @@ export const borrarServicioPorID = async (req, res) => {
     res.status(200).json({ mensaje: "El servicio fue borrado correctamente" });
   } catch (error) {
     console.error(error);
-    res
-      .status(500)
-      .json({
-        mensaje: "Ocurrio un error al intentar borrar un servicio por ID",
-      });
+    res.status(500).json({
+      mensaje: "Ocurrio un error al intentar borrar un servicio por ID",
+    });
   }
 };
 
@@ -90,18 +101,14 @@ export const editarServicioPorID = async (req, res) => {
         .status(404)
         .json({ mensaje: "No se encontro un servicio con el id enviado" });
     }
-    res
-      .status(200)
-      .json({
-        mensaje: "El servicio fue editado correctamente",
-        servicio: servicioActualizado,
-      });
+    res.status(200).json({
+      mensaje: "El servicio fue editado correctamente",
+      servicio: servicioActualizado,
+    });
   } catch (error) {
     console.error(error);
-    res
-      .status(500)
-      .json({
-        mensaje: "Ocurrio un error al intentar editar un servicio por id",
-      });
+    res.status(500).json({
+      mensaje: "Ocurrio un error al intentar editar un servicio por id",
+    });
   }
 };
