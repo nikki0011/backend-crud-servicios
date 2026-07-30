@@ -11,7 +11,7 @@
     "middlewares",
     "documentos",
     "modelos",
-    "endopoint"
+    "endpoints"
   ],
   "author": "nair paez",
   "license": "ISC",
