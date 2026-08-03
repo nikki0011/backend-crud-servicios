@@ -1,6 +1,15 @@
+import Servicio from "../models/servicio.js";
+
 export const agregarAlCarrito = async (req, res) => {
   try {
-    res.send("Enviamos algo al carrito");
+    const { servicio, cantidad } = req.body;
+    const userId = req.user.id
+    //verificamos si el servicio existe
+    const servicioBuscado = await Servicio.findById(servicio)
+    if(!servicioBuscado){
+      res.status(400).json({mensaje: "El servicio soliitado no exite"})
+    }
+    //buscar o crear carrito
   } catch (error) {
     console.error(error);
     res
