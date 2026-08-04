@@ -1,6 +1,6 @@
 import Carrito from "../models/carrito.js";
 
-export const buscarOCrearCarrito = async (userId) => {
+const buscarOCrearCarrito = async (userId) => {
   let carrito = await Carrito.findOne({ usuario: userId });
   if (!carrito) {
     //vamos a crear el carrito para el usuario
@@ -10,4 +10,4 @@ export const buscarOCrearCarrito = async (userId) => {
 };
 
 
-export default buscarCarrito
+export default buscarOCrearCarrito

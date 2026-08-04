@@ -1,4 +1,5 @@
 import Servicio from "../models/servicio.js";
+import  buscarOCrearCarrito  from "../utils/buscarCarrito.js";
 
 export const agregarAlCarrito = async (req, res) => {
   try {
@@ -7,9 +8,26 @@ export const agregarAlCarrito = async (req, res) => {
     //verificamos si el servicio existe
     const servicioBuscado = await Servicio.findById(servicio)
     if(!servicioBuscado){
-      res.status(400).json({mensaje: "El servicio soliitado no exite"})
+     return res.status(400).json({mensaje: "El servicio solicitado no exite"})
     }
     //buscar o crear carrito
+    const carrito = await buscarOCrearCarrito(userId)
+    const itemIndex = carrito.items.findIndex((item) => item.servicio.toString() === servicio)
+    //tengo este servicio en el carrito
+    if(itemIndex > -1){
+      console.log('actualizar cantidad')
+      carrito.items[itemIndex].cantidad += parseInt(cantidad) 
+    }else{
+      //agregar el servicio al carrito
+      carrito.items.push({
+        servicio, cantidad
+      })
+    }
+    await carrito.save()
+    //agregar el nombre del servicio al carrito
+    await carrito.populate('items.servicio', 'nombreServicio precio')
+    
+    res.status(201).json({mensaje:'Servicio agregado al servicio correctamente',carrito})
   } catch (error) {
     console.error(error);
     res
