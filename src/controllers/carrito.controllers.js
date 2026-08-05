@@ -35,3 +35,17 @@ export const agregarAlCarrito = async (req, res) => {
       .json({ mensaje: "Ocurrio un error al agregar un servicio al carrito" });
   }
 };
+
+export const obtenerCarrito= async(req, res)=>{
+  try {
+    const userId = req.user.id
+    const carrito = await buscarOCrearCarrito(userId)
+
+    await carrito.populate('items.servicio', 'nombreServicio precio imagen')
+
+    res.status(200).json(carrito)
+  } catch (error) {
+    console.log(error)
+    // res.status(500).json({mensaje:})
+  }
+}
