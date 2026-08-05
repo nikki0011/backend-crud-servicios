@@ -46,6 +46,22 @@ export const obtenerCarrito= async(req, res)=>{
     res.status(200).json(carrito)
   } catch (error) {
     console.log(error)
-    // res.status(500).json({mensaje:})
+    res.status(500).json({mensaje:'ocurrio un erro al obtener un carrito'})
   }
+}
+
+export const vaciarCarrito = async (req, res)=>{
+ try {
+  const userId = req.user.id
+  const carrito = await buscarOCrearCarrito(userId)
+  //limpiar el array de items
+  carrito.items = []
+
+  await carrito.save()
+  res.status(200).json({mensaje:'el carrito fue vaciado correctamten', carrito})
+
+ } catch (error) {
+   console.log(error)
+    res.status(500).json({mensaje:'ocurrio un erro al intentar vaciar un carrito'})
+ } 
 }
