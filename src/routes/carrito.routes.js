@@ -1,9 +1,20 @@
 import { Router } from "express";
-import { agregarAlCarrito, obtenerCarrito, vaciarCarrito } from "../controllers/carrito.controllers.js";
+import {
+  agregarAlCarrito,
+  obtenerCarrito,
+  restarCantidad,
+  vaciarCarrito,
+} from "../controllers/carrito.controllers.js";
 import { autenticador } from "../middlewares/authMiddlewares.js";
 
-const router = Router()
+const router = Router();
 
-router.route('/').post(autenticador,agregarAlCarrito).get(autenticador, obtenerCarrito).delete(autenticador, vaciarCarrito)
+router
+  .route("/")
+  .post(autenticador, agregarAlCarrito)
+  .get(autenticador, obtenerCarrito)
+  .delete(autenticador, vaciarCarrito);
 
-export default router
+  router.route('/restar/:servicioId').patch(autenticador,restarCantidad)
+
+export default router;

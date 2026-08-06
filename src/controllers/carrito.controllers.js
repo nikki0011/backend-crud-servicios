@@ -46,7 +46,7 @@ export const obtenerCarrito= async(req, res)=>{
     res.status(200).json(carrito)
   } catch (error) {
     console.log(error)
-    res.status(500).json({mensaje:'ocurrio un erro al obtener un carrito'})
+    res.status(500).json({mensaje:'ocurrio un error al obtener el carrito'})
   }
 }
 
@@ -62,6 +62,36 @@ export const vaciarCarrito = async (req, res)=>{
 
  } catch (error) {
    console.log(error)
-    res.status(500).json({mensaje:'ocurrio un erro al intentar vaciar un carrito'})
+    res.status(500).json({mensaje:'ocurrio un error al intentar vaciar el carrito'})
  } 
+}
+
+export const restarCantidad = async (req, res) =>{
+  try {
+    const userId = req.user.id
+    const { servicioId } = req.params
+
+    const carrito = await buscarOCrearCarrito(userId)
+    const itemIndex = carrito.items.findIndex((item)=> item.servicio.toString() === servicioId)
+    //verificamos si no encontramos el servicio en el carrito
+    if(itemIndex === -1){
+      return res.status(404).json({mensaje:'El servicio no se encuentra ene l carrito'})
+    }
+
+    //restar la cantidad del servicio
+    carrito.items[itemIndex].cantidad -=1
+
+    if( carrito.items[itemIndex].cantidad <= 0){
+      //eliminar el servicio del array
+      carrito.items.splice(itemIndex, 1)
+    }
+    //actualizar el carrito
+    await carrito.save()
+
+    res.status(200).json(carrito)
+
+  } catch (error) {
+    console.log(error)
+    res.status(500).json({mensaje:'ocurrio un error al intentar restar un servicio'})
+  }
 }
