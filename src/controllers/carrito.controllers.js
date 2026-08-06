@@ -58,7 +58,7 @@ export const vaciarCarrito = async (req, res)=>{
   carrito.items = []
 
   await carrito.save()
-  res.status(200).json({mensaje:'el carrito fue vaciado correctamten', carrito})
+  res.status(200).json({mensaje:'el carrito fue vaciado correctamente', carrito})
 
  } catch (error) {
    console.log(error)
